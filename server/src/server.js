@@ -2,6 +2,7 @@ const http = require('http');
 const env = require('./config/env');
 const db = require('./db/pool');
 const { initDb } = require('./db/init');
+const { seed } = require('./db/seed');
 const { createDevMemoryPool } = require('./db/devMemoryDb');
 const app = require('./app');
 const { initSockets } = require('./sockets');
@@ -14,6 +15,10 @@ async function start() {
     try {
       await db.query('SELECT 1');
       await initDb();
+      const userCount = await db.query('SELECT COUNT(*)::int AS count FROM users');
+      if (userCount.rows[0].count === 0) {
+        await seed();
+      }
       console.log('Connected to PostgreSQL and verified schema.');
     } catch (err) {
       if (env.NODE_ENV !== 'production') {
