@@ -14,3 +14,4 @@ COPY --from=client-build /app/client/dist ./client/dist
 ENV NODE_ENV=production
 EXPOSE 4000
 CMD ["node", "server/src/server.js"]
+
